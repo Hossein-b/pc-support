@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\Invoke-Diagnose.ps1*)",
+      "PowerShell(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\diagnose\\*)",
+      "PowerShell(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\report\\*)",
+      "PowerShell(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\actions\\Add-ActionLog.ps1 *)",
+      "PowerShell(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\actions\\Set-PerformanceTweak.ps1 -List)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Invoke-Diagnose.ps1*)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/diagnose/*)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/report/*)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/actions/Add-ActionLog.ps1 *)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/actions/Set-PerformanceTweak.ps1 -List)"
+    ],
+    "ask": [
+      "PowerShell(*..\\*)",
+      "PowerShell(*../*)",
+      "Bash(*../*)"
+    ]
+  }
+}

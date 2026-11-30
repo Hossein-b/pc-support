@@ -1,0 +1,34 @@
+{
+  "Phase": "nachher",
+  "Anzahl": {
+    "kritisch": 1,
+    "warnung": 1,
+    "hinweis": 0
+  },
+  "Befunde": [
+    {
+      "Id": "OS_SUPPORT_ENDED",
+      "Schwere": "kritisch",
+      "Modul": "x",
+      "Bereich": "Windows",
+      "Titel": "Windows-Version erhält keine Sicherheitsupdates mehr",
+      "Nachweis": "Windows 10 22H2 (Build 19045), Support-Ende 2025-10-14",
+      "Empfehlung": "Upgrade auf eine unterstützte Version planen.",
+      "Aktion": "",
+      "Stufe": 2,
+      "Daten": null
+    },
+    {
+      "Id": "DISK_SYSTEM_HDD",
+      "Schwere": "warnung",
+      "Modul": "x",
+      "Bereich": "Hardware",
+      "Titel": "Windows läuft auf einer mechanischen Festplatte",
+      "Nachweis": "Systemlaufwerk ist eine HDD: TOSHIBA DT01ACA050 (466 GB)",
+      "Empfehlung": "Umstieg auf SSD empfehlen.",
+      "Aktion": "",
+      "Stufe": 2,
+      "Daten": null
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "Module": "inventory",
+  "Data": {
+    "Geraet": {
+      "Hostname": "BUERO-PC-03",
+      "Hersteller": "Dell Inc.",
+      "Modell": "OptiPlex 3050",
+      "Seriennummer": "ABC1234",
+      "Typ": "Desktop"
+    },
+    "Windows": {
+      "Name": "Microsoft Windows 10 Pro",
+      "Version": "22H2",
+      "Build": "19045.5011",
+      "SupportStatus": "abgelaufen"
+    },
+    "CPU": {
+      "Name": "Intel(R) Core(TM) i3-7100 CPU @ 3.90GHz"
+    },
+    "RAM": {
+      "GesamtGB": 4.0
+    },
+    "Systemdisk": {
+      "MediaType": "HDD",
+      "SizeGB": 466,
+      "Model": "TOSHIBA DT01ACA050"
+    },
+    "Geraeteklasse": "altgeraet"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "storage": {
+    "SystemFreiGB": 41.7,
+    "MuellStufe1MB": 112
+  },
+  "performance": {
+    "RamBelegtProzent": 64,
+    "CpuProzent": 9,
+    "DiskAktivProzent": 21,
+    "Prozesse": 131,
+    "Startzeit_s": 96
+  },
+  "startup": {
+    "AutostartAktiv": 6
+  },
+  "updates": {
+    "UpdatesOffen": 0,
+    "TreiberOffen": 0,
+    "ProblemGeraete": 0
+  },
+  "befunde": {
+    "kritisch": 1,
+    "warnung": 1,
+    "hinweis": 0
+  }
+}

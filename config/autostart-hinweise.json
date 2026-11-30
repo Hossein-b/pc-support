@@ -1,0 +1,30 @@
+{
+  "_info": "Einstufung von Autostart-Einträgen und Diensten. Geprüft wird 'Name Befehl Hersteller' gegen 'muster' (Regex, Groß-/Kleinschreibung egal); die erste passende Regel gewinnt. einstufung: behalten | entbehrlich | pruefen. Eigene Erfahrungen hier ergänzen.",
+  "regeln": [
+    { "muster": "SecurityHealth|Windows Defender|MsMpEng|WindowsSecurity", "einstufung": "behalten", "hinweis": "Windows-Sicherheit" },
+    { "muster": "Kaspersky|Bitdefender|ESET|egui|G ?DATA|Avira|AVG|Avast|Sophos|Malwarebytes|F-Secure|Trend Micro|Norton|McAfee", "einstufung": "behalten", "hinweis": "Virenschutz (nur einer sollte aktiv sein)" },
+    { "muster": "Synology|QNAP|Qsync|Qfinder|WD (Sync|Discovery)|My Cloud|Nextcloud|ownCloud", "einstufung": "behalten", "hinweis": "NAS- oder Cloud-Synchronisation: nur nach Rücksprache ändern" },
+    { "muster": "Veeam|Acronis|Macrium|AOMEI|EaseUS Todo|Duplicati|Backblaze|Carbonite|Ashampoo Backup", "einstufung": "behalten", "hinweis": "Datensicherung" },
+    { "muster": "Realtek|RtkAudUService|RTHDVCPL|Conexant|Dolby|Waves|Nahimic|Sound Blaster", "einstufung": "behalten", "hinweis": "Audiotreiber" },
+    { "muster": "SynTP|Synaptics|ETDCtrl|Elan|Alps|Precision Touchpad|Wacom|Logi(tech)? ?(Options|Bolt)|SetPoint", "einstufung": "behalten", "hinweis": "Eingabegeräte" },
+    { "muster": "igfx|Intel\\(R\\) (Graphics|HD)|NVIDIA (Display|Container)|nvcontainer|AMD External Events|RadeonSoftware|atiesrxx", "einstufung": "behalten", "hinweis": "Grafiktreiber" },
+    { "muster": "VPN|OpenVPN|WireGuard|FortiClient|GlobalProtect|AnyConnect|Cisco Secure Client", "einstufung": "behalten", "hinweis": "VPN: nur nach Rücksprache ändern" },
+    { "muster": "KeePass|1Password|Bitwarden|Dashlane|LastPass|Enpass", "einstufung": "behalten", "hinweis": "Passwortmanager" },
+    { "muster": "DATEV|Lexware|WISO|ELSTER|SFirm|StarMoney|Sage|Agenda|Tobit|CGM|medatixx|Dampsoft|AutoCAD Lizenz|CodeMeter|Sentinel|HASP|WIBU", "einstufung": "behalten", "hinweis": "Branchensoftware oder Lizenzdienst" },
+    { "muster": "Drucker|Print(er)? ?(Status|Monitor)|HP (Smart|Status)|EPSON Status|Brother (Status|Monitor)|Canon (IJ|Quick)|Kyocera|Lexmark", "einstufung": "pruefen", "hinweis": "Drucker-Statusmonitor: meist entbehrlich, Druck funktioniert auch ohne" },
+    { "muster": "OneDrive", "einstufung": "pruefen", "hinweis": "Nur deaktivieren, wenn der Kunde OneDrive nicht nutzt" },
+    { "muster": "Dropbox|Google ?Drive|GoogleDriveFS|iCloud|MEGAsync|pCloud|Box Sync", "einstufung": "pruefen", "hinweis": "Cloud-Synchronisation: Nutzung erfragen" },
+    { "muster": "Teams|ms-teams|Slack|Zoom|Webex|Skype|Lync|Discord|Telegram|WhatsApp|Signal|Element", "einstufung": "entbehrlich", "hinweis": "Kommunikationsprogramm: startet auch bei Bedarf; behalten, wenn der Kunde erreichbar sein muss" },
+    { "muster": "Spotify|iTunesHelper|iTunes|Apple ?Push|AppleMobileDevice|Amazon Music|Deezer|TIDAL", "einstufung": "entbehrlich", "hinweis": "Medienprogramm" },
+    { "muster": "Steam|EpicGames|Epic Games|Origin|EADM|EA Desktop|Ubisoft|Uplay|Battle\\.net|GOG Galaxy|Riot|Rockstar|Xbox(App)?|GameBar|Overwolf|Razer|Corsair iCUE|NZXT|MSI Afterburner|Armoury", "einstufung": "entbehrlich", "hinweis": "Spiele-Launcher oder Hardware-Tool" },
+    { "muster": "Adobe ?(ARM|AAM|GC|Updater|Creative Cloud|Acrobat Update)|AdobeGCInvoker|CCXProcess|AcroTray|Acrobat Assistant", "einstufung": "entbehrlich", "hinweis": "Adobe-Hintergrundprogramm" },
+    { "muster": "jusched|Java Update|SunJavaUpdateSched", "einstufung": "entbehrlich", "hinweis": "Java-Updateplaner" },
+    { "muster": "GoogleUpdate|GoogleUpdater|MicrosoftEdgeAutoLaunch|EdgeUpdate|BraveUpdate|Opera (Browser Assistant|GX|Stable)|Vivaldi Update|Chrome ?AutoLaunch", "einstufung": "entbehrlich", "hinweis": "Browser-Vorabstart oder Updater" },
+    { "muster": "CCleaner|Driver ?(Booster|Easy|Updater|Genius)|IObit|Advanced SystemCare|Glary|Wise Care|Auslogics|PC ?(Optimizer|Cleaner|Speed|Accelerat)|Reimage|Restoro|Outbyte|TuneUp|SlimCleaner|MyCleanPC|WinZip (Driver|System)|Avira System Speedup|AVG TuneUp|Ashampoo WinOptimizer", "einstufung": "entbehrlich", "hinweis": "Tuning- oder Treiber-Tool: bremst eher; Deinstallation empfehlen" },
+    { "muster": "uTorrent|BitTorrent|qBittorrent|JDownloader|Free Download Manager|Internet Download Manager", "einstufung": "entbehrlich", "hinweis": "Download-Programm" },
+    { "muster": "Cortana|Microsoft ?To ?Do|YourPhone|PhoneLink|Phone Link|Clipchamp|News|Weather|Widgets|Copilot", "einstufung": "entbehrlich", "hinweis": "Windows-Zusatz-App" },
+    { "muster": "CyberLink|PowerDVD|Power2Go|Nero|Roxio|WinDVD|Corel|WildTangent|Booking|Amazon Assistant|ExpressVPN OEM|Dropbox Promotion", "einstufung": "entbehrlich", "hinweis": "Vorinstallierte Zusatzsoftware" },
+    { "muster": "HP (JumpStart|Sure|Wolf|System Event|Message|Audio Switch|Display Control)|Lenovo (Vantage|Hotkeys|Welcome|Now)|Dell (SupportAssist|Digital Delivery|Optimizer|Mobile Connect)|ASUS (Smart Gesture|Splendid|GiftBox|Live Update)|Acer (Quick Access|Jumpstart|Collection)|MyASUS|Samsung (Settings|Update|Magician)|Medion|Fujitsu", "einstufung": "pruefen", "hinweis": "Hersteller-Tool: Sondertasten und Update-Tools behalten, Werbe- und Willkommens-Apps sind entbehrlich" },
+    { "muster": "AnyDesk|TeamViewer|RustDesk|UltraViewer|Supremo|ScreenConnect|Splashtop|LogMeIn|pcvisit", "einstufung": "pruefen", "hinweis": "Fernwartung: vom Kunden gewollt?" }
+  ]
+}

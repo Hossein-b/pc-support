@@ -1,0 +1,27 @@
+{
+  "_info": "Einstufung installierter Programme nach Anzeigename (Regex, erste passende Regel gewinnt). kategorie: eol = ohne Sicherheitsupdates, pup = potenziell unerwünscht, bloatware = vorinstallierte Zugaben, pruefen = mit Kunde klären. Es wird nie automatisch deinstalliert.",
+  "regeln": [
+    { "muster": "Adobe Flash Player|Adobe Shockwave", "kategorie": "eol", "grund": "Eingestellt, bekannte Sicherheitslücken" },
+    { "muster": "Microsoft Silverlight", "kategorie": "eol", "grund": "Support seit Oktober 2021 beendet" },
+    { "muster": "QuickTime", "kategorie": "eol", "grund": "QuickTime für Windows wird seit 2016 nicht mehr gepflegt" },
+    { "muster": "^Java(\\(TM\\))? [5-7]\\b|Java\\(TM\\) SE Runtime Environment [5-7]\\b|Java [5-7] Update", "kategorie": "eol", "grund": "Veraltete Java-Laufzeit" },
+    { "muster": "Adobe (Reader|Acrobat Reader) (X|XI|9|8|DC 201[5-9])", "kategorie": "eol", "grund": "Veraltete Reader-Version ohne Sicherheitsupdates" },
+    { "muster": "Internet Explorer|Windows Live (Essentials|Mail|Messenger)|Picasa|Google Toolbar|Skype (Click to Call|Toolbars)", "kategorie": "eol", "grund": "Eingestelltes Produkt" },
+    { "muster": "Microsoft Office (2003|2007|2010|2013)|Microsoft Office.* (2003|2007|2010|2013)$", "kategorie": "eol", "grund": "Office-Version ohne Sicherheitsupdates; Ersatz mit dem Kunden besprechen, nicht einfach deinstallieren" },
+
+    { "muster": "Driver ?(Booster|Easy|Updater|Genius|Reviver|Support|Fix)|DriverPack|Snappy Driver|WinZip Driver|Avast Driver|AVG Driver", "kategorie": "pup", "grund": "Treiber-Updater: liefern oft unpassende Treiber und Werbung" },
+    { "muster": "Advanced SystemCare|IObit|PC ?(Optimizer|Cleaner|Accelerat|Speed ?Up|Booster|Repair|Tune)|Reimage|Restoro|Outbyte|Fortect|SlimCleaner|MyCleanPC|OneSafe|Registry ?(Cleaner|Booster|Reviver|Mechanic)|System Mechanic|WinZip System|Wise (Care|Registry)|Glary Utilities|Auslogics|TuneUp|TotalAV|ByteFence|Segurazo|PC App Store|WebCompanion|Web Companion|Driver Tonic|SpeedUpMyPC|PCKeeper", "kategorie": "pup", "grund": "Optimierer oder Registry-Cleaner ohne Nutzen, oft mit Abofalle" },
+    { "muster": "Toolbar|Ask\\.com|Babylon|Conduit|Delta Search|SweetIM|MyWebSearch|Search Protect|Yahoo! Powered|Wajam|OneClickDownloader|Coupon|ShopAtHome|Browser ?Assistant|Search ?Manager|Hola", "kategorie": "pup", "grund": "Browser-Toolbar, Adware oder Suchumleitung" },
+    { "muster": "uTorrent Web|BitTorrent Web|Segurazo|WinThruster|Driver Support One|Smart ?Defrag|IObit Uninstaller|CCleaner Browser", "kategorie": "pup", "grund": "Beifang aus Installern" },
+
+    { "muster": "WildTangent|Booking\\.com|Amazon Assistant|eBay (Worldwide)?$|Evernote.*OEM|Dropbox.*(Promotion|GB)|ExpressVPN|Candy Crush|Bubble Witch|March of Empires|Disney Magic|Hidden City|Farm ?Ville|Royal Revolt|Simple Solitaire|Priceline|TripAdvisor|Keeper Password.*OEM", "kategorie": "bloatware", "grund": "Vorinstallierte Werbe-App" },
+    { "muster": "CyberLink (Power2Go|PowerDirector|PhotoDirector|YouCam|Media Suite|LabelPrint|PowerBackup)|Nero .*Essentials|Roxio|Corel .*(Trial|OEM)|WinZip.*(Trial|Testversion)|Microsoft Office.*(Testversion|Trial)|Office 365.*Testversion", "kategorie": "bloatware", "grund": "Vorinstallierte Test- oder OEM-Version" },
+    { "muster": "HP JumpStart|HP Registration|HP Documentation|HP Customer Experience|HP Connection Optimizer|HP Sure (Click|Sense)|Lenovo (Welcome|Now|App Explorer|Family Cloud)|Acer (Jumpstart|Collection|Portal|Registration)|ASUS (GiftBox|Hello|WebStorage)|Dell (Digital Delivery|Customer Connect|Product Registration)|TOSHIBA (Service Station|Bulletin)|Samsung (Welcome|Gallery OEM)", "kategorie": "bloatware", "grund": "Hersteller-Zugabe ohne Funktion für den Betrieb" },
+
+    { "muster": "McAfee|Norton|Avast|AVG (AntiVirus|Internet Security|Protection)|Avira|Kaspersky|Bitdefender|ESET|G DATA|Trend Micro|Panda|Sophos Home|F-Secure|WebAdvisor|Safe Connect|LiveSafe", "kategorie": "pruefen", "grund": "Virenschutz eines Drittanbieters: Lizenz gültig? Abgelaufene Testversionen bremsen und schützen nicht" },
+    { "muster": "CCleaner|Ashampoo WinOptimizer|O&O (ShutUp|Defrag)|Defraggler|Recuva|Speccy", "kategorie": "pruefen", "grund": "Tuning-Werkzeug: nur behalten, wenn bewusst genutzt" },
+    { "muster": "AnyDesk|TeamViewer|RustDesk|UltraViewer|Supremo|ScreenConnect|Splashtop|LogMeIn|pcvisit|Ammyy|Zoho Assist|RemotePC|HopToDesk", "kategorie": "pruefen", "grund": "Fernwartung: vom Kunden gewollt?" },
+    { "muster": "uTorrent|BitTorrent|eMule|FrostWire|Ares", "kategorie": "pruefen", "grund": "Filesharing: häufige Quelle unerwünschter Software" },
+    { "muster": "Apple Software Update|Bonjour|Apple Mobile Device Support|Apple Application Support", "kategorie": "pruefen", "grund": "Apple-Reste: nur nötig, wenn iTunes oder iCloud genutzt wird" }
+  ]
+}

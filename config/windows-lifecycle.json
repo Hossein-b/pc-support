@@ -1,0 +1,16 @@
+{
+  "_info": "Support-Ende je Windows-Build (Datum der letzten Sicherheitsupdates). Quelle: Microsoft Lifecycle. Bei neuen Versionen ergänzen; unbekannte Builds meldet die Diagnose als OS_SUPPORT_UNKNOWN.",
+  "stand": "2026-11",
+  "builds": {
+    "19041": { "name": "Windows 10 2004", "ende_home_pro": "2021-12-14", "ende_enterprise": "2021-12-14" },
+    "19042": { "name": "Windows 10 20H2", "ende_home_pro": "2022-05-10", "ende_enterprise": "2023-05-09" },
+    "19043": { "name": "Windows 10 21H1", "ende_home_pro": "2022-12-13", "ende_enterprise": "2022-12-13" },
+    "19044": { "name": "Windows 10 21H2", "ende_home_pro": "2023-06-13", "ende_enterprise": "2024-06-11", "hinweis": "LTSC 2021 hat längere Laufzeiten; Edition prüfen." },
+    "19045": { "name": "Windows 10 22H2", "ende_home_pro": "2025-10-14", "ende_enterprise": "2025-10-14", "hinweis": "Letzte Windows-10-Version. Verlängerte Sicherheitsupdates (ESU) gab es für Privatnutzer bis 13.10.2026, für Unternehmen kostenpflichtig bis längstens Oktober 2028. ESU-Status vor Ort prüfen (Einstellungen > Windows Update)." },
+    "22000": { "name": "Windows 11 21H2", "ende_home_pro": "2023-10-10", "ende_enterprise": "2024-10-08" },
+    "22621": { "name": "Windows 11 22H2", "ende_home_pro": "2024-10-08", "ende_enterprise": "2025-10-14" },
+    "22631": { "name": "Windows 11 23H2", "ende_home_pro": "2025-11-11", "ende_enterprise": "2026-11-10" },
+    "26100": { "name": "Windows 11 24H2", "ende_home_pro": "2026-10-13", "ende_enterprise": "2027-10-12" },
+    "26200": { "name": "Windows 11 25H2", "ende_home_pro": "2027-10-12", "ende_enterprise": "2028-10-10" }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "Phase": "vorher",
+  "Anzahl": {
+    "kritisch": 2,
+    "warnung": 3,
+    "hinweis": 1
+  },
+  "Befunde": [
+    {
+      "Id": "OS_SUPPORT_ENDED",
+      "Schwere": "kritisch",
+      "Modul": "x",
+      "Bereich": "Windows",
+      "Titel": "Windows-Version erhält keine Sicherheitsupdates mehr",
+      "Nachweis": "Windows 10 22H2 (Build 19045), Support-Ende 2025-10-14",
+      "Empfehlung": "Upgrade auf eine unterstützte Version planen.",
+      "Aktion": "",
+      "Stufe": 2,
+      "Daten": null
+    },
+    {
+      "Id": "DISK_FREE_CRITICAL",
+      "Schwere": "kritisch",
+      "Modul": "x",
+      "Bereich": "Speicherplatz",
+      "Titel": "Laufwerk fast voll",
+      "Nachweis": "C: 6.2 GB frei von 466 GB (1%)",
+      "Empfehlung": "Sofort Platz schaffen.",
+      "Aktion": "",
+      "Stufe": 2,
+      "Daten": null
+    },
+    {
+      "Id": "DISK_SYSTEM_HDD",
+      "Schwere": "warnung",
+      "Modul": "x",
+      "Bereich": "Hardware",
+      "Titel": "Windows läuft auf einer mechanischen Festplatte",
+      "Nachweis": "Systemlaufwerk ist eine HDD: TOSHIBA DT01ACA050 (466 GB)",
+      "Empfehlung": "Umstieg auf SSD empfehlen.",
+      "Aktion": "",
+      "Stufe": 2,
+      "Daten": null
+    },
+    {
+      "Id": "STARTUP_UNNEEDED",
+      "Schwere": "warnung",
+      "Modul": "x",
+      "Bereich": "Autostart",
+      "Titel": "Entbehrliche Programme starten mit Windows",
+      "Nachweis": "4 entbehrliche Autostarts aktiv: Spotify, Teams | Chat, AdobeAAMUpdater, jusched",
+      "Empfehlung": "Nach Rücksprache deaktivieren.",
+      "Aktion": "",
+      "Stufe": 2,
+      "Daten": null
+    },
+    {
+      "Id": "NAS_DRIVE_ACCESS",
+      "Schwere": "warnung",
+      "Modul": "x",
+      "Bereich": "NAS",
+      "Titel": "Netzlaufwerk verbunden, aber Zugriff schlägt fehl",
+      "Nachweis": "Z: -> \\\\nas\\praxis: Server erreichbar, Zugriff schlägt fehl",
+      "Empfehlung": "Gespeicherte Anmeldung löschen und neu verbinden.",
+      "Aktion": "",
+      "Stufe": 2,
+      "Daten": null
+    },
+    {
+      "Id": "CTX_NOT_ADMIN",
+      "Schwere": "hinweis",
+      "Modul": "x",
+      "Bereich": "Diagnose",
+      "Titel": "Diagnose ohne Administratorrechte",
+      "Nachweis": "-",
+      "Empfehlung": "-",
+      "Aktion": "",
+      "Stufe": 2,
+      "Daten": null
+    }
+  ]
+}

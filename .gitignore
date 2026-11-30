@@ -1,0 +1,13 @@
+# Rohdaten und Protokolle der Einsaetze bleiben lokal (gross, viele Details zum Kundengeraet)
+berichte/*/*/raw/
+berichte/*/*/logs/
+berichte/*/*/hosts-backup-*.txt
+
+# Wer gar keine Kundendaten im Repo moechte, aktiviert die naechste Zeile:
+# berichte/*/
+
+# lokale Claude-Einstellungen
+.claude/settings.local.json
+
+# Testausgaben
+testResults.xml
