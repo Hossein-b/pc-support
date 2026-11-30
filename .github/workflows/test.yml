@@ -66,6 +66,20 @@ jobs:
           powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\report\Export-Report.ps1 -SessionDir $sd
           if (-not (Test-Path "$sd\Bericht.html")) { throw 'Bericht.html fehlt' }
 
+      - name: Abschluss sichert Berichte als ZIP (Kopie des Repos als temporaerer Arbeitsordner)
+        shell: powershell
+        run: |
+          $copy = "$env:RUNNER_TEMP\pc-support-kopie"
+          Copy-Item -Path . -Destination $copy -Recurse -Force
+          Set-Content "$copy\.temporaer-geladen" 'CI'
+          New-Item -ItemType Directory -Path "$copy\berichte\CI-PC\2026-01-01" -Force | Out-Null
+          Set-Content "$copy\berichte\CI-PC\2026-01-01\Bericht.md" '# Test'
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$copy\bootstrap\Remove-ClaudeCode.ps1" -KeepFolder
+          $zip = Get-ChildItem "$env:PUBLIC\Desktop" -Filter 'PC-Support-Berichte_*.zip' | Select-Object -First 1
+          if (-not $zip) { throw 'Berichte-ZIP wurde nicht erzeugt' }
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath "$env:RUNNER_TEMP\zipcheck" -Force
+          if (-not (Test-Path "$env:RUNNER_TEMP\zipcheck\berichte\CI-PC\2026-01-01\Bericht.md")) { throw 'Bericht fehlt im ZIP' }
+
       - name: Ergebnis des Probelaufs hochladen
         if: always()
         uses: actions/upload-artifact@v4

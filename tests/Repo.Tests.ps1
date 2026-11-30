@@ -56,6 +56,22 @@ Describe 'Skripte' {
     }
 }
 
+Describe 'Ein-Befehl-Start' {
+    It 'README, Einrichtung und Get-Support.ps1 nennen dieselbe Adresse' {
+        $script = Get-Content -LiteralPath (Join-Path (Join-Path $Root 'bootstrap') 'Get-Support.ps1') -Raw
+        $m = [regex]::Match($script, "\`$repo = '([^']+)'")
+        $m.Success | Should -BeTrue
+        $url = 'https://raw.githubusercontent.com/' + $m.Groups[1].Value + '/main/bootstrap/Get-Support.ps1'
+        (Get-Content -LiteralPath (Join-Path $Root 'README.md') -Raw) | Should -Match ([regex]::Escape($url))
+        (Get-Content -LiteralPath (Join-Path (Join-Path $Root 'docs') 'EINRICHTUNG.md') -Raw) | Should -Match ([regex]::Escape($url))
+    }
+    It '.gitignore schliesst Kundendaten aus (Repo ist oeffentlich)' {
+        $ignore = Get-Content -LiteralPath (Join-Path $Root '.gitignore') -Raw
+        $ignore | Should -Match '(?m)^berichte/\*/$'
+        $ignore | Should -Match '(?m)^kunden/\*$'
+    }
+}
+
 Describe 'Konfiguration' {
     It '<Name> ist gueltiges JSON' -ForEach $JsonFiles {
         { Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json } | Should -Not -Throw

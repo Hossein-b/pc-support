@@ -22,8 +22,8 @@ Ist dir im Einsatz etwas aufgefallen, das die Werkzeuge verbessert (neues Autost
 
 Sag dem Techniker die verbleibenden Handgriffe:
 
-1. In Claude Code `/logout` eingeben und Claude beenden.
-2. `Abschluss.cmd` im Repo-Ordner starten: entfernt die Anmeldung und Claude Code von diesem PC, falls es für den Einsatz installiert wurde.
-3. Wurde die Anmeldung im Browser des Kunden durchgeführt: dort von claude.ai abmelden.
-4. Liegt das Repo als Kopie auf dem PC statt auf dem Stick: Ordner `berichte` sichern, dann die Kopie löschen.
-5. Später am eigenen Rechner: `berichte/` und `kunden/` committen und pushen.
+1. USB-Stick für die Berichte einstecken (ohne Stick landet das ZIP auf dem Desktop und muss von dort mitgenommen und gelöscht werden).
+2. In Claude Code `/logout` eingeben und Claude beenden.
+3. `Abschluss.cmd` im Arbeitsordner starten: entfernt die Anmeldung und Claude Code (falls für den Einsatz installiert), packt `berichte/`, die Kundendatei und `docs/ERFAHRUNGEN.md` als ZIP und löscht den temporären Arbeitsordner.
+4. Wurde im Browser des Kunden ein Konto angemeldet (claude.ai, GitHub): dort abmelden.
+5. Später: ZIP ins private Archiv legen. Kundendaten kommen nie in das öffentliche Repo.

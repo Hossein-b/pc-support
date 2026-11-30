@@ -73,12 +73,12 @@ Inhalt des Berichts: Gerät, Zusammenfassung, festgestellte Probleme mit Stand (
 
 ## Phase 7: Abschluss
 
-`/pc-abschluss`: offene Enden prüfen, Kundendatei aktualisieren, `/logout`, Claude beenden, `Abschluss.cmd`. Später am eigenen Rechner committen.
+`/pc-abschluss`: offene Enden prüfen, Kundendatei aktualisieren, `/logout`, Claude beenden, `Abschluss.cmd`. Beim Ein-Befehl-Start packt `Abschluss.cmd` Berichte, Kundendatei und `docs/ERFAHRUNGEN.md` als ZIP auf einen eingesteckten USB-Stick (sonst auf den Desktop) und löscht danach den Arbeitsordner `C:\ProgramData\pc-support`. Das ZIP kommt ins eigene private Archiv, nie in dieses Repo.
 
 ## Mehrere PCs an einem Standort
 
-Jeder PC bekommt seinen eigenen Sitzungsordner und Bericht. Die Kundendatei gilt für alle. Lange Läufe (Updates) an einem PC anstoßen und währenddessen am nächsten beginnen; der Stick kann nach dem Start von Claude nicht abgezogen werden, deshalb für parallele Arbeit entweder mehrere Sticks verwenden oder das Repo für die Dauer des Einsatzes nach `C:\pc-support` kopieren (und am Ende `berichte\` zurück auf den Stick, Kopie löschen).
+Jeder PC bekommt seinen eigenen Arbeitsordner, Sitzungsordner und Bericht; der Start-Befehl läuft auf jedem Gerät getrennt. Lange Läufe (Updates) an einem PC anstoßen und währenddessen am nächsten beginnen. Die Kundendatei vom ersten PC kann per Stick auf die weiteren übernommen werden.
 
 ## Folgebesuch
 
-Claude findet unter `berichte\<PC>\` die früheren Besuche und vergleicht: Was wurde empfohlen, was umgesetzt, was ist neu? Offene Empfehlungen stehen außerdem in der Kundendatei.
+Frühere Berichte und die Kundendatei liegen im eigenen Archiv. Sollen sie berücksichtigt werden, nach dem Start-Befehl in `C:\ProgramData\pc-support\berichte\<PC>\` bzw. `kunden\` legen; Claude vergleicht dann: Was wurde empfohlen, was umgesetzt, was ist neu?

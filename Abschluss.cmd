@@ -1,6 +1,7 @@
 @echo off
 rem PC-Support: Aufraeumen nach dem Einsatz. Erst starten, wenn Claude Code beendet ist.
 rem Entfernt die Anmeldung des Technikers und (falls vom Support installiert) Claude Code von diesem PC.
+rem Wurde das Repo per Ein-Befehl-Start geladen: sichert die Berichte als ZIP und loescht den Arbeitsordner.
 setlocal
 title PC-Support: Abschluss
 cd /d "%~dp0"
@@ -18,6 +19,5 @@ if errorlevel 1 (
   exit /b
 )
 
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0bootstrap\Remove-ClaudeCode.ps1"
-echo.
-pause
+rem Alles in EINER Zeile: der Ordner (und damit diese Datei) wird beim temporaeren Einsatz danach geloescht.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0bootstrap\Remove-ClaudeCode.ps1" & cd /d "%SystemRoot%" & echo. & pause & exit /b

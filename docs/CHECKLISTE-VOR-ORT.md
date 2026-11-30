@@ -2,8 +2,8 @@
 
 ## Vor der Abfahrt
 
-- [ ] Stick aktuell (`git pull`), BitLocker-Kennwort parat
-- [ ] Kundendatei vorhanden oder `_VORLAGE.md` kopiert
+- [ ] Start-Befehl griffbereit (README der Repo-Seite) oder Support-Stick aktuell
+- [ ] USB-Stick für die Berichte, bei Folgebesuch Kundendatei und letzter Bericht darauf
 - [ ] Eigenes Handy oder Notebook für die Claude-Anmeldung
 - [ ] Bei Hardware-Themen: Druckluft, Schraubendreher, ggf. SSD, RAM, SATA-USB-Adapter, LAN-Kabel
 
@@ -12,7 +12,7 @@
 - [ ] Kunde nach Anliegen, Backup und Tabus gefragt
 - [ ] Laptop am Netzteil
 - [ ] Offene Arbeit des Kunden gespeichert, Programme geschlossen
-- [ ] `Start-Support.cmd` gestartet, UAC bestätigt (Konto notiert, falls anderes Admin-Konto)
+- [ ] Start-Befehl ausgeführt (oder `Start-Support.cmd` vom Stick), UAC bestätigt (Konto notiert, falls anderes Admin-Konto)
 - [ ] `/login` über eigenes Gerät, nicht im Browser des Kunden
 - [ ] `/pc-support` gestartet
 
@@ -31,9 +31,10 @@
 - [ ] Bericht erstellt, Kopie auf dem Desktop des Kunden, kurz erklärt
 - [ ] Laufende Hintergrundvorgänge und offener Neustart dem Kunden genannt
 - [ ] `/pc-abschluss`, `/logout`, Claude beendet, `Abschluss.cmd` gelaufen
-- [ ] Keine Repo-Kopie auf dem PC, Stick abgezogen
+- [ ] Berichte-ZIP auf dem Stick (lag es auf dem Desktop: mitgenommen und dort gelöscht)
+- [ ] `C:\ProgramData\pc-support` ist weg, Stick abgezogen
 
 ## Zurück im Büro
 
-- [ ] `git add berichte kunden docs/ERFAHRUNGEN.md`, commit, push
+- [ ] Berichte-ZIP ins private Archiv; Einträge aus `docs/ERFAHRUNGEN.md` ins Repo einarbeiten lassen
 - [ ] Empfehlungen mit Angebotsbedarf (SSD, RAM, Neugerät) nachverfolgen

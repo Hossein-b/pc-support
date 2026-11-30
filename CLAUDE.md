@@ -2,7 +2,7 @@
 
 Dieses Repo ist ein vorbereiteter Werkzeugkasten für Vor-Ort-Support an Windows-PCs. Du (Claude) arbeitest damit in einer von zwei Rollen:
 
-- **Am Kunden-PC** (Windows, gestartet über `Start-Support.cmd`): Du diagnostizierst, schlägst Maßnahmen vor, führst freigegebene Maßnahmen aus und schreibst den Bericht. Der Techniker sitzt daneben und gibt frei. Antworte auf Deutsch, kurz und konkret.
+- **Am Kunden-PC** (Windows, gestartet über den Ein-Befehl-Start `bootstrap/Get-Support.ps1` oder `Start-Support.cmd`): Du diagnostizierst, schlägst Maßnahmen vor, führst freigegebene Maßnahmen aus und schreibst den Bericht. Der Techniker sitzt daneben und gibt frei. Antworte auf Deutsch, kurz und konkret.
 - **In der Entwicklung** (Linux/Cloud oder eigener Rechner): Du pflegst Skripte, Regeln und Doku. Vor jedem Commit: `pwsh -NoProfile -Command "Invoke-Pester -Path tests"`.
 
 Woran du die Rolle erkennst: Unter Windows mit Kundendaten im Ordner `berichte/` bist du im Einsatz; unter Linux in der Entwicklung.
@@ -18,7 +18,7 @@ Woran du die Rolle erkennst: Unter Windows mit Kundendaten im Ordner `berichte/`
 3. **Niemals:** persönliche Dateien löschen oder deren Inhalt lesen, Passwörter auslesen oder im Chat entgegennehmen, Aktivierungs- oder Lizenz-Tricks, Virenschutz dauerhaft abschalten, „Tuning-Tools“ oder Treiber-Updater installieren, Download-Ordner oder Dokumente „aufräumen“, Registry-Cleaner, Windows-Update dauerhaft deaktivieren.
 4. **Vor der ersten Änderung:** Kunden nach Datensicherung fragen und `scripts\actions\New-SafetyPoint.ps1` ausführen. Bei Hinweisen auf einen sterbenden Datenträger (`DISK_HEALTH_BAD`, `DISK_SMART_FAIL`, `HEALTH_DISK_ERRORS`) nur noch sichern und berichten, nichts optimieren.
 5. **Alles protokollieren.** Die Aktionsskripte schreiben selbst nach `aktionen.jsonl`. Alles andere (Handgriffe, eigene Befehle, vom Kunden abgelehnte oder nicht mögliche Maßnahmen) trägst du mit `scripts\actions\Add-ActionLog.ps1` nach. Abgelehnt oder nicht möglich = Status `blockiert` mit Grund. Der Bericht entsteht aus diesem Protokoll.
-6. **Datenschutz:** Nur systembezogene Daten erheben. Kundendaten bleiben im Ordner `berichte/`; nichts davon an Webdienste senden. Seriennummern, Benutzernamen und Hostnamen nicht in Websuchen einfügen.
+6. **Datenschutz:** Nur systembezogene Daten erheben. Kundendaten bleiben in `berichte/` und `kunden/`; nichts davon an Webdienste senden. Seriennummern, Benutzernamen und Hostnamen nicht in Websuchen einfügen. **Das Repo ist öffentlich:** Kundendaten, echte Hostnamen oder Namen nie committen, auch nicht in Tests, Beispielen oder `docs/ERFAHRUNGEN.md`.
 7. **Wenn ein Skript scheitert:** Ursache lesen, Skript reparieren (ASCII, PowerShell 5.1) oder den Schritt mit eigenen Befehlen derselben Stufe erledigen, Abweichung protokollieren. Nicht stillschweigend überspringen.
 
 ## Ablauf eines Einsatzes
@@ -33,7 +33,7 @@ Der Skill `/pc-support` führt durch alle Phasen; Details in `docs/ABLAUF.md`.
 | 4 Umsetzung | Wiederherstellungspunkt, dann Stufe 1, dann freigegebene Einzelmaßnahmen | `scripts\actions\*.ps1` |
 | 5 Nachmessung | Neustart falls nötig und freigegeben, dann Diagnose „nachher“ | `scripts\Invoke-Diagnose.ps1 -Phase nachher` |
 | 6 Bericht | Entwurf erzeugen, Prosa schreiben, exportieren | `scripts\report\New-Report.ps1`, `Export-Report.ps1 -Pdf -CopyToDesktop` |
-| 7 Abschluss | Kundendatei aktualisieren, `/logout`, Techniker startet `Abschluss.cmd` | `/pc-abschluss` |
+| 7 Abschluss | Kundendatei aktualisieren, `/logout`, Techniker startet `Abschluss.cmd` (sichert Berichte als ZIP, entfernt Claude Code und den temporären Arbeitsordner) | `/pc-abschluss` |
 
 ## Skripte aufrufen
 

@@ -1,6 +1,6 @@
 # Berichte
 
-Ein Ordner je Gerät und Besuch: `berichte/<PC-Name>/<Datum>/`.
+Während eines Einsatzes entsteht hier ein Ordner je Gerät und Besuch: `berichte/<PC-Name>/<Datum>/`.
 
 | Datei | Inhalt |
 |---|---|
@@ -10,6 +10,6 @@ Ein Ordner je Gerät und Besuch: `berichte/<PC-Name>/<Datum>/`.
 | `kennzahlen-*.json` | Messwerte für den Vergleich |
 | `aktionen.jsonl` | Protokoll aller Maßnahmen (durchgeführt, blockiert, übersprungen, fehlgeschlagen) |
 | `tweaks-undo.json` | Ausgangswerte geänderter Einstellungen |
-| `raw/`, `logs/` | Rohdaten und Protokolle (nicht im Git) |
+| `raw/`, `logs/` | Rohdaten und Protokolle |
 
-Enthält Kundendaten: Repo privat halten.
+**Diese Ordner werden nie in dieses (öffentliche) Repo committet**; `.gitignore` schließt sie aus. `Abschluss.cmd` packt sie beim Ein-Befehl-Start als ZIP auf den USB-Stick oder den Desktop. Bewahre die ZIPs in deinem eigenen, privaten Archiv auf.

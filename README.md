@@ -7,7 +7,7 @@ Vorbereiteter Werkzeugkasten für Vor-Ort-Support an Windows-PCs: Der Techniker 
 ## So läuft ein Einsatz
 
 ```
-USB-Stick einstecken ─► Start-Support.cmd ─► /pc-support
+Ein Befehl am PC (oder Stick) ─► Claude Code ─► /pc-support
                                                 │
    1 Aufnahme      Anliegen, Backup-Frage, Kundendatei, frühere Berichte
    2 Diagnose      9 Module, nur lesend ─► Befunde mit Schwere und Nachweis
@@ -15,7 +15,7 @@ USB-Stick einstecken ─► Start-Support.cmd ─► /pc-support
    4 Umsetzung     Wiederherstellungspunkt, Standardpaket, Einzelmaßnahmen
    5 Nachmessung   zweite Diagnose ─► Vorher-Nachher-Kennzahlen
    6 Bericht       Bericht.md / .html / .pdf, Kopie auf den Desktop des Kunden
-   7 Abschluss     /logout, Abschluss.cmd, Berichte später committen
+   7 Abschluss     /logout, Abschluss.cmd: Berichte als ZIP sichern, alles vom PC entfernen
 ```
 
 Ausführlich: [docs/ABLAUF.md](docs/ABLAUF.md). So sieht das Ergebnis aus: [docs/BEISPIEL-Bericht.md](docs/BEISPIEL-Bericht.md). Zum Abhaken vor Ort: [docs/CHECKLISTE-VOR-ORT.md](docs/CHECKLISTE-VOR-ORT.md).
@@ -47,16 +47,28 @@ Jede Maßnahme landet mit Status (durchgeführt, blockiert, übersprungen, fehlg
 
 ## Schnellstart
 
-1. Einmalig vorbereiten: [docs/EINRICHTUNG.md](docs/EINRICHTUNG.md) (privates Repo, Support-Stick, Probelauf).
-2. Am Kunden-PC: Stick einstecken, `Start-Support.cmd` doppelklicken, in Claude Code `/login`, dann `/pc-support`.
-3. Zum Schluss: `/pc-abschluss`, Claude beenden, `Abschluss.cmd`.
-4. Zurück am eigenen Rechner: `berichte/` und `kunden/` committen.
+Am Kunden-PC `Win+R` drücken, diesen Befehl einfügen und mit Enter starten:
 
-Läuft Claude Code auf einem Gerät nicht (32 Bit, Windows älter als 10 1809, kein Internet): `Nur-Diagnose.cmd` sammelt die Daten auf den Stick, die Auswertung macht Claude später mit `/pc-diagnose`.
+```
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm -UseBasicParsing https://raw.githubusercontent.com/Hossein-b/pc-support/main/bootstrap/Get-Support.ps1 | iex"
+```
+
+Tipp: Diese Seite im Browser des Kunden öffnen (`github.com/Hossein-b/pc-support`, keine Anmeldung nötig) und den Befehl von hier kopieren.
+
+1. Der Befehl fragt nach Administratorrechten, lädt das Repo nach `C:\ProgramData\pc-support` und startet Claude Code (wird bei Bedarf installiert).
+2. In Claude Code `/login` (Link auf dem eigenen Handy öffnen), dann `/pc-support`.
+3. Zum Schluss `/pc-abschluss`, Claude beenden, `C:\ProgramData\pc-support\Abschluss.cmd` starten: entfernt Anmeldung und Claude Code, sichert die Berichte als ZIP auf einen eingesteckten USB-Stick (sonst auf den Desktop) und löscht den Arbeitsordner.
+
+Nach einem Neustart mitten im Einsatz: `C:\ProgramData\pc-support\Start-Support.cmd` oder denselben Befehl erneut ausführen; die bisherigen Ergebnisse bleiben erhalten.
+
+Ohne Internet oder als Alternative: das Repo auf einem USB-Stick mitbringen und `Start-Support.cmd` doppelklicken. Einmalige Vorbereitung und Probelauf: [docs/EINRICHTUNG.md](docs/EINRICHTUNG.md).
+
+Läuft Claude Code auf einem Gerät nicht (32 Bit, Windows älter als 10 1809, kein Internet): `Nur-Diagnose.cmd` sammelt die Daten in den Ordner `berichte`, die Auswertung macht Claude später mit `/pc-diagnose`.
 
 ## Aufbau
 
 ```
+bootstrap/Get-Support.ps1  Ein-Befehl-Start: laden, Adminrechte, starten
 Start-Support.cmd  Nur-Diagnose.cmd  Abschluss.cmd   Einstieg per Doppelklick
 CLAUDE.md                  Regeln und Arbeitsweise für Claude
 .claude/skills/            /pc-support /pc-diagnose /pc-nas /pc-bericht /pc-abschluss
@@ -68,8 +80,8 @@ scripts/report/            Berichtsentwurf und Export
 scripts/lib/               gemeinsame Funktionen
 config/                    Befundkatalog, Schwellwerte, Autostart- und Bloatware-Regeln, Windows-Lebenszyklus
 vorlagen/Bericht.md        Berichtsvorlage
-kunden/                    eine Datei je Kunde: NAS, Besonderheiten, offene Punkte
-berichte/<PC>/<Datum>/     Ergebnisse je Gerät und Besuch
+kunden/                    Vorlage; Kundendateien nur lokal, nie im Repo
+berichte/<PC>/<Datum>/     Ergebnisse je Gerät und Besuch, nur lokal, nie im Repo
 docs/                      Einrichtung, Ablauf, Checkliste, Playbooks
 tests/                     Pester-Tests
 ```
@@ -87,4 +99,6 @@ Tests: `Invoke-Pester -Path tests` (Windows PowerShell 5.1 oder PowerShell 7). B
 
 ## Datenschutz
 
-`berichte/` und `kunden/` enthalten Kundendaten (Gerätenamen, Benutzernamen, installierte Software). Das Repo muss **privat** bleiben. Die umfangreichen Rohdaten (`raw/`, `logs/`) sind per `.gitignore` vom Commit ausgenommen; wer gar keine Berichte im Repo möchte, trägt dort `berichte/*/` ein.
+Dieses Repo ist **öffentlich** und enthält nur Werkzeuge: Skripte, Regeln, Vorlagen, Doku. Kundendaten (`berichte/<PC>/`, `kunden/<Name>.md`) entstehen nur im Arbeitsordner auf dem PC bzw. auf dem Stick und sind per `.gitignore` vom Commit ausgeschlossen. Die Berichte gehören in ein eigenes, privates Archiv.
+
+Weil der Start-Befehl Code aus diesem Repo mit Administratorrechten auf Kunden-PCs ausführt, muss das GitHub-Konto gut geschützt sein: Zwei-Faktor-Anmeldung einschalten, niemandem sonst Schreibrechte geben, Änderungen nur nach grünem Testlauf übernehmen.
