@@ -2,7 +2,7 @@
 
 Vorbereiteter Werkzeugkasten für Vor-Ort-Support an Windows-PCs: Der Techniker verbindet Claude Code mit dem Rechner, Claude diagnostiziert, schlägt Maßnahmen vor, führt Freigegebenes aus und schreibt einen Kurzbericht pro Gerät. Alles Wiederkehrende (Skripte, Regeln, Schwellwerte, Berichtsvorlage, Ablauf) liegt hier fertig bereit.
 
-**Stand:** Die Skripte sind syntaktisch geprüft, statisch analysiert und durch automatische Tests abgedeckt (unter Linux mit PowerShell 7 ausgeführt). Sie wurden noch **nicht auf einem echten Windows-PC ausgeführt**. Vor dem ersten Kundeneinsatz: Probelauf am eigenen Rechner (siehe [docs/EINRICHTUNG.md](docs/EINRICHTUNG.md)).
+**Stand:** Bei jedem Push laufen die Tests und ein Probelauf auf einem Windows-System von GitHub (Windows PowerShell 5.1 und PowerShell 7): Diagnose mit allen neun Modulen, Bereinigung und Tuning im Simulationsmodus, ein Tweak mit Rücknahme, Bericht und Abschluss-ZIP. **Noch nicht erprobt** sind der Ein-Befehl-Start selbst, die Zusammenarbeit mit Claude Code und die echten Eingriffe (Deinstallation, Updates, NAS, Reparaturen) auf einem normalen PC. Vor dem ersten Kundeneinsatz: Probelauf am eigenen Rechner (siehe [docs/EINRICHTUNG.md](docs/EINRICHTUNG.md)).
 
 ## So läuft ein Einsatz
 

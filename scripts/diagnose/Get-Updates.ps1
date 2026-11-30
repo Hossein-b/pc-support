@@ -91,7 +91,8 @@ $problemDevices = @()
 foreach ($dev in @(Get-Cim Win32_PnPEntity -Filter 'ConfigManagerErrorCode<>0')) {
     $code = [int]$dev.ConfigManagerErrorCode
     if ($code -eq 22 -or $code -eq 45) { continue }   # 22 = disabled on purpose, 45 = not connected
-    $problemDevices += [ordered]@{ Name = "$($dev.Name)"; Klasse = "$($dev.PNPClass)"; Fehlercode = $code; Id = "$($dev.PNPDeviceID)" }
+    $devName = @("$($dev.Name)", "$($dev.Caption)", "$($dev.Description)", "$($dev.PNPDeviceID)") | Where-Object { $_.Trim() } | Select-Object -First 1
+    $problemDevices += [ordered]@{ Name = "$devName"; Klasse = "$($dev.PNPClass)"; Fehlercode = $code; Id = "$($dev.PNPDeviceID)" }
 }
 $d.ProblemGeraete = $problemDevices
 if ($problemDevices.Count -gt 0) {

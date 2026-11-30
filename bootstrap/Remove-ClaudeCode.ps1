@@ -31,8 +31,10 @@ function Remove-PathQuiet {
 Remove-PathQuiet $cred   # the login always goes
 Remove-PathQuiet (Join-Path $env:PUBLIC 'pc-support-nas')
 
+$claudePresent = (Test-Path -LiteralPath $claudeDir) -or (Test-Path -LiteralPath (Join-Path $env:USERPROFILE '.local\bin\claude.exe')) -or [bool](Get-Command claude -ErrorAction SilentlyContinue)
 if (-not (Test-Path -LiteralPath $marker)) {
-    Write-Host 'Claude Code war auf diesem Konto schon vor dem Einsatz vorhanden: Programm und Einstellungen bleiben, nur die Anmeldung wurde entfernt.' -ForegroundColor Yellow
+    if ($claudePresent) { Write-Host 'Claude Code war auf diesem Konto schon vor dem Einsatz vorhanden: Programm und Einstellungen bleiben, nur die Anmeldung wurde entfernt.' -ForegroundColor Yellow }
+    else { Write-Host 'Claude Code ist auf diesem Konto nicht installiert: nichts zu entfernen.' }
 } elseif ($KeepInstall) {
     Write-Host 'Anmeldung entfernt, Programm bleibt installiert (-KeepInstall).'
 } else {

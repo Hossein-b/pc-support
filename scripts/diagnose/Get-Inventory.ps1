@@ -49,6 +49,9 @@ if ($build -ge 22000) { $family = 'Windows 11' }
 elseif ($build -ge 10240) { $family = 'Windows 10' }
 elseif ($build -ge 9200) { $family = 'Windows 8.x' }
 elseif ($build -ge 7600) { $family = 'Windows 7' }
+# ProductType 1 = workstation; 2/3 = server (same build numbers as client Windows, different lifecycle)
+$isServer = ($os -and $os.ProductType -and [int]$os.ProductType -ne 1)
+if ($isServer) { $family = 'Windows Server' }
 $lastBoot = $null; $uptimeDays = $null
 if ($os -and $os.LastBootUpTime) {
     $lastBoot = $os.LastBootUpTime
@@ -74,7 +77,7 @@ $d.Windows = [ordered]@{
 # ---- support status from config/windows-lifecycle.json
 $life = Read-JsonFile (Join-Path $SupportConfigDir 'windows-lifecycle.json')
 $supportEnd = $null; $supportState = 'unbekannt'; $lifeNote = $null
-if ($life -and $life.builds) {
+if ($life -and $life.builds -and -not $isServer) {
     $entry = $life.builds.PSObject.Properties[[string]$build]
     if ($entry) {
         $e = $entry.Value
@@ -100,7 +103,8 @@ if ($supportState -eq 'abgelaufen') {
 } elseif ($supportState -eq 'laeuft_bald_ab') {
     Add-Finding $f 'OS_SUPPORT_ENDING' 'warnung' ("{0} {1}, Support-Ende {2}" -f $family, $displayVersion, $supportEnd.ToString('yyyy-MM-dd'))
 } elseif ($supportState -eq 'unbekannt') {
-    Add-Finding $f 'OS_SUPPORT_UNKNOWN' 'hinweis' ("Build {0} nicht in config/windows-lifecycle.json" -f $build)
+    if ($isServer) { Add-Finding $f 'OS_SUPPORT_UNKNOWN' 'hinweis' ("Windows Server (Build {0}): Lebenszyklus gesondert pruefen, die Tabelle gilt nur fuer Client-Windows" -f $build) }
+    else { Add-Finding $f 'OS_SUPPORT_UNKNOWN' 'hinweis' ("Build {0} nicht in config/windows-lifecycle.json" -f $build) }
 }
 if (-not $is64) {
     Add-Finding $f 'OS_32BIT' 'warnung' ("Architektur: {0}" -f $arch)
