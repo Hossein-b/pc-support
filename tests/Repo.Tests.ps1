@@ -67,8 +67,8 @@ Describe 'Ein-Befehl-Start' {
     }
     It '.gitignore schliesst Kundendaten aus (Repo ist oeffentlich)' {
         $ignore = Get-Content -LiteralPath (Join-Path $Root '.gitignore') -Raw
-        $ignore | Should -Match '(?m)^berichte/\*/$'
-        $ignore | Should -Match '(?m)^kunden/\*$'
+        $ignore | Should -Match '(?m)^berichte/\*/\r?$'
+        $ignore | Should -Match '(?m)^kunden/\*\r?$'
     }
 }
 
